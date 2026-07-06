@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
 import { ThemeProvider } from '@/providers/ThemeProvider';
 import { AudioProvider } from '@/providers/AudioProvider';
 import Chapter1 from '@/chapters/Chapter1';
@@ -11,21 +12,12 @@ import Chapter7 from '@/chapters/Chapter7';
 import FinalChapter from '@/chapters/FinalChapter';
 import { CursorMagic } from '@/components/ui/CursorMagic';
 
-function AnimatedRoutes() {
-  const location = useLocation();
-
-  return (
-    <Routes location={location} key={location.pathname}>
-      <Route path="/" element={<Chapter1 />} />
-      <Route path="/the-lost-star" element={<Chapter2 />} />
-      <Route path="/forest-of-memories" element={<Chapter3 />} />
-      <Route path="/bridge-of-understanding" element={<Chapter4 />} />
-      <Route path="/treasure-hunt" element={<Chapter5 />} />
-      <Route path="/memory-puzzle" element={<Chapter6 />} />
-      <Route path="/secret-letter" element={<Chapter7 />} />
-      <Route path="/forever" element={<FinalChapter />} />
-    </Routes>
-  );
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
 }
 
 export default function App() {
@@ -34,7 +26,17 @@ export default function App() {
       <ThemeProvider>
         <AudioProvider>
           <CursorMagic />
-          <AnimatedRoutes />
+          <ScrollToTop />
+          <Routes>
+            <Route path="/" element={<Chapter1 />} />
+            <Route path="/the-lost-star" element={<Chapter2 />} />
+            <Route path="/forest-of-memories" element={<Chapter3 />} />
+            <Route path="/bridge-of-understanding" element={<Chapter4 />} />
+            <Route path="/treasure-hunt" element={<Chapter5 />} />
+            <Route path="/memory-puzzle" element={<Chapter6 />} />
+            <Route path="/secret-letter" element={<Chapter7 />} />
+            <Route path="/forever" element={<FinalChapter />} />
+          </Routes>
         </AudioProvider>
       </ThemeProvider>
     </BrowserRouter>
