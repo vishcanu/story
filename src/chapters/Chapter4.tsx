@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
 import { Sparkles } from '@/components/ui/Sparkles';
-import { MagicButton } from '@/components/ui/MagicButton';
+import { NavButton } from '@/components/ui/NavButton';
 import { PageTransition } from '@/components/ui/PageTransition';
 import { useAudio } from '@/providers/AudioProvider';
 
@@ -17,7 +16,6 @@ const planks = [
 ];
 
 export default function Chapter4() {
-  const navigate = useNavigate();
   const { playSound } = useAudio();
   const [placedPlanks, setPlacedPlanks] = useState<number[]>([]);
   const [currentPlank, setCurrentPlank] = useState(0);
@@ -160,13 +158,9 @@ export default function Chapter4() {
             <p className="text-white/70 font-body mb-4 text-lg">
               The bridge is rebuilt. Flowers bloom where cracks once were. 🌸
             </p>
-            <MagicButton
-              onClick={() => {
-                navigate('/treasure-hunt');
-              }}
-            >
+            <NavButton to="/treasure-hunt">
               Cross the Bridge 🌉
-            </MagicButton>
+            </NavButton>
           </motion.div>
         )}
       </div>

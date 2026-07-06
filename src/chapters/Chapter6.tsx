@@ -1,9 +1,8 @@
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
 import confetti from 'canvas-confetti';
 import { Sparkles } from '@/components/ui/Sparkles';
-import { MagicButton } from '@/components/ui/MagicButton';
+import { NavButton } from '@/components/ui/NavButton';
 import { PageTransition } from '@/components/ui/PageTransition';
 import { BurstingHearts } from '@/components/ui/BurstingHearts';
 import { useAudio } from '@/providers/AudioProvider';
@@ -20,7 +19,6 @@ const PUZZLE_IMAGE = '/mrunallghibli.jpg';
 const GRID_SIZE = 3;
 
 export default function Chapter6() {
-  const navigate = useNavigate();
   const { playSound } = useAudio();
   const totalPieces = GRID_SIZE * GRID_SIZE;
 
@@ -277,13 +275,9 @@ export default function Chapter6() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 3 }}
               >
-                <MagicButton
-                  onClick={() => {
-                    navigate('/secret-letter');
-                  }}
-                >
+                <NavButton to="/secret-letter">
                   Open the Secret Letter 💌
-                </MagicButton>
+                </NavButton>
               </motion.div>
             </motion.div>
           )}

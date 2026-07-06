@@ -1,8 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
 import { Fireflies } from '@/components/ui/Fireflies';
-import { MagicButton } from '@/components/ui/MagicButton';
+import { NavButton } from '@/components/ui/NavButton';
 import { PageTransition } from '@/components/ui/PageTransition';
 import { Bunny } from '@/components/creatures/Bunny';
 import { Fox } from '@/components/creatures/Fox';
@@ -57,7 +56,6 @@ const challenges: Challenge[] = [
 ];
 
 export default function Chapter5() {
-  const navigate = useNavigate();
   const { playSound } = useAudio();
   const [currentChallenge, setCurrentChallenge] = useState(0);
   const [items, setItems] = useState(challenges[0]!.items);
@@ -234,13 +232,9 @@ export default function Chapter5() {
             <p className="text-white/70 font-body text-lg mb-8">
               You found every treasure. Just like you are mine. 💫
             </p>
-            <MagicButton
-              onClick={() => {
-                navigate('/memory-puzzle');
-              }}
-            >
+            <NavButton to="/memory-puzzle">
               Continue the Journey ✨
-            </MagicButton>
+            </NavButton>
           </motion.div>
         )}
 

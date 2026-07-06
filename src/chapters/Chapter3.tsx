@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
 import { Fireflies } from '@/components/ui/Fireflies';
 import { CherryBlossoms } from '@/components/ui/CherryBlossoms';
 import { Sparkles } from '@/components/ui/Sparkles';
-import { MagicButton } from '@/components/ui/MagicButton';
+import { NavButton } from '@/components/ui/NavButton';
 import { PageTransition } from '@/components/ui/PageTransition';
 import { Bunny } from '@/components/creatures/Bunny';
 import { useAudio } from '@/providers/AudioProvider';
@@ -56,7 +55,6 @@ const memories: MemoryCard[] = [
 ];
 
 export default function Chapter3() {
-  const navigate = useNavigate();
   const { playSound } = useAudio();
   const [selectedMemory, setSelectedMemory] = useState<MemoryCard | null>(null);
   const [viewedMemories, setViewedMemories] = useState<Set<number>>(new Set());
@@ -207,13 +205,9 @@ export default function Chapter3() {
             <p className="text-white/50 font-body mb-6 text-sm">
               Every memory is precious. Every moment was real.
             </p>
-            <MagicButton
-              onClick={() => {
-                navigate('/bridge-of-understanding');
-              }}
-            >
+            <NavButton to="/bridge-of-understanding">
               Walk Deeper Into The Forest 🌿
-            </MagicButton>
+            </NavButton>
           </motion.div>
         )}
       </div>

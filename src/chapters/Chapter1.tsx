@@ -1,18 +1,16 @@
 import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
 import { Stars } from '@/components/ui/Stars';
 import { Fireflies } from '@/components/ui/Fireflies';
 import { ShootingStar } from '@/components/ui/ShootingStar';
 import { FloatingElement } from '@/components/ui/FloatingElement';
-import { MagicButton } from '@/components/ui/MagicButton';
+import { NavButton } from '@/components/ui/NavButton';
 import { TypewriterText } from '@/components/ui/TypewriterText';
 import { PageTransition } from '@/components/ui/PageTransition';
 import { Bunny } from '@/components/creatures/Bunny';
 import { useAudio } from '@/providers/AudioProvider';
 
 export default function Chapter1() {
-  const navigate = useNavigate();
   const { playSound } = useAudio();
   const [phase, setPhase] = useState<'sleeping' | 'waking' | 'text' | 'button'>('sleeping');
   const [moonClicks, setMoonClicks] = useState(0);
@@ -169,13 +167,9 @@ export default function Chapter1() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 1, duration: 0.8 }}
                 >
-                  <MagicButton
-                    onClick={() => {
-                      navigate('/the-lost-star');
-                    }}
-                  >
+                  <NavButton to="/the-lost-star">
                     Begin Our Story ✨
-                  </MagicButton>
+                  </NavButton>
                 </motion.div>
               )}
             </motion.div>

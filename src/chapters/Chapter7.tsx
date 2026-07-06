@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
 import { Sparkles } from '@/components/ui/Sparkles';
 import { CherryBlossoms } from '@/components/ui/CherryBlossoms';
-import { MagicButton } from '@/components/ui/MagicButton';
+import { NavButton } from '@/components/ui/NavButton';
 import { PageTransition } from '@/components/ui/PageTransition';
 import { useAudio } from '@/providers/AudioProvider';
 
@@ -47,7 +46,6 @@ const letterLines = [
 ];
 
 export default function Chapter7() {
-  const navigate = useNavigate();
   const { playSound } = useAudio();
   const [letterPhase, setLetterPhase] = useState<'sealed' | 'opening' | 'reading' | 'done'>('sealed');
 
@@ -208,13 +206,9 @@ export default function Chapter7() {
               {/* Continue button */}
               {letterPhase === 'done' && (
                 <div className="text-center mt-8">
-                  <MagicButton
-                    onClick={() => {
-                      navigate('/forever');
-                    }}
-                  >
+                  <NavButton to="/forever">
                     One Last Thing... ✨
-                  </MagicButton>
+                  </NavButton>
                 </div>
               )}
             </motion.div>

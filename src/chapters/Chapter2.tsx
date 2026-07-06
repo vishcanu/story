@@ -1,14 +1,12 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
 import { Stars } from '@/components/ui/Stars';
 import { Sparkles } from '@/components/ui/Sparkles';
 import { TypewriterText } from '@/components/ui/TypewriterText';
-import { MagicButton } from '@/components/ui/MagicButton';
+import { NavButton } from '@/components/ui/NavButton';
 import { PageTransition } from '@/components/ui/PageTransition';
 
 export default function Chapter2() {
-  const navigate = useNavigate();
   const [phase, setPhase] = useState<'falling' | 'narration' | 'glow' | 'complete'>('falling');
   const [starGlow, setStarGlow] = useState(0.3);
 
@@ -143,19 +141,11 @@ export default function Chapter2() {
             />
 
             {phase === 'complete' && (
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5, duration: 0.8 }}
-              >
-                <MagicButton
-                  onClick={() => {
-                    navigate('/forest-of-memories');
-                  }}
-                >
+              <div className="mt-8">
+                <NavButton to="/forest-of-memories">
                   Continue Walking ✨
-                </MagicButton>
-              </motion.div>
+                </NavButton>
+              </div>
             )}
           </motion.div>
         )}
