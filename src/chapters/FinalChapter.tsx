@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { Stars } from '@/components/ui/Stars';
-import { Sparkles } from '@/components/ui/Sparkles';
 import { CherryBlossoms } from '@/components/ui/CherryBlossoms';
 import { FloatingElement } from '@/components/ui/FloatingElement';
 import { TypewriterText } from '@/components/ui/TypewriterText';
@@ -221,7 +220,6 @@ export default function FinalChapter() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
           >
-            <Sparkles count={40} />
             <CherryBlossoms count={20} />
 
             <motion.div

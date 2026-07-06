@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { createBrowserRouter, RouterProvider, Outlet, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import { ThemeProvider } from '@/providers/ThemeProvider';
 import { AudioProvider } from '@/providers/AudioProvider';
@@ -20,25 +20,34 @@ function ScrollToTop() {
   return null;
 }
 
-export default function App() {
+function RootLayout() {
   return (
-    <BrowserRouter>
-      <ThemeProvider>
-        <AudioProvider>
-          <CursorMagic />
-          <ScrollToTop />
-          <Routes>
-            <Route path="/" element={<Chapter1 />} />
-            <Route path="/the-lost-star" element={<Chapter2 />} />
-            <Route path="/forest-of-memories" element={<Chapter3 />} />
-            <Route path="/bridge-of-understanding" element={<Chapter4 />} />
-            <Route path="/treasure-hunt" element={<Chapter5 />} />
-            <Route path="/memory-puzzle" element={<Chapter6 />} />
-            <Route path="/secret-letter" element={<Chapter7 />} />
-            <Route path="/forever" element={<FinalChapter />} />
-          </Routes>
-        </AudioProvider>
-      </ThemeProvider>
-    </BrowserRouter>
+    <ThemeProvider>
+      <AudioProvider>
+        <CursorMagic />
+        <ScrollToTop />
+        <Outlet />
+      </AudioProvider>
+    </ThemeProvider>
   );
+}
+
+const router = createBrowserRouter([
+  {
+    element: <RootLayout />,
+    children: [
+      { path: '/', element: <Chapter1 /> },
+      { path: '/the-lost-star', element: <Chapter2 /> },
+      { path: '/forest-of-memories', element: <Chapter3 /> },
+      { path: '/bridge-of-understanding', element: <Chapter4 /> },
+      { path: '/treasure-hunt', element: <Chapter5 /> },
+      { path: '/memory-puzzle', element: <Chapter6 /> },
+      { path: '/secret-letter', element: <Chapter7 /> },
+      { path: '/forever', element: <FinalChapter /> },
+    ],
+  },
+]);
+
+export default function App() {
+  return <RouterProvider router={router} />;
 }

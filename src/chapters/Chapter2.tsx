@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Stars } from '@/components/ui/Stars';
-import { Sparkles } from '@/components/ui/Sparkles';
 import { TypewriterText } from '@/components/ui/TypewriterText';
 import { NavButton } from '@/components/ui/NavButton';
 import { PageTransition } from '@/components/ui/PageTransition';
@@ -61,7 +60,7 @@ export default function Chapter2() {
 
       {/* Falling Star */}
       <motion.div
-        className="absolute z-30"
+        className="absolute z-30 pointer-events-none"
         initial={{ top: '5%', left: '60%', scale: 1 }}
         animate={
           phase === 'falling'
@@ -104,8 +103,7 @@ export default function Chapter2() {
         </motion.div>
       </motion.div>
 
-      {/* Sparkles appear when star regains glow */}
-      {phase === 'complete' && <Sparkles count={30} />}
+
 
       {/* Narration Content */}
       <div className="relative z-10 min-h-screen flex flex-col items-center justify-center px-6">

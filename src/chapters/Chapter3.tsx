@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Fireflies } from '@/components/ui/Fireflies';
 import { CherryBlossoms } from '@/components/ui/CherryBlossoms';
-import { Sparkles } from '@/components/ui/Sparkles';
 import { NavButton } from '@/components/ui/NavButton';
 import { PageTransition } from '@/components/ui/PageTransition';
 import { Bunny } from '@/components/creatures/Bunny';
@@ -170,7 +169,6 @@ export default function Chapter3() {
                 transition={{ type: 'spring', damping: 20 }}
                 onClick={(e) => e.stopPropagation()}
               >
-                <Sparkles count={8} />
                 <motion.span
                   className="text-5xl block mb-4"
                   animate={{ scale: [1, 1.2, 1] }}
@@ -195,21 +193,21 @@ export default function Chapter3() {
         </AnimatePresence>
 
         {/* Continue Button */}
-        {allViewed && (
-          <motion.div
-            className="text-center mt-12"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
+        <motion.div
+          className="text-center mt-12"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 1 }}
+        >
+          {allViewed && (
             <p className="text-white/50 font-body mb-6 text-sm">
               Every memory is precious. Every moment was real.
             </p>
-            <NavButton to="/bridge-of-understanding">
-              Walk Deeper Into The Forest 🌿
-            </NavButton>
-          </motion.div>
-        )}
+          )}
+          <NavButton to="/bridge-of-understanding">
+            Walk Deeper Into The Forest 🌿
+          </NavButton>
+        </motion.div>
       </div>
     </PageTransition>
   );

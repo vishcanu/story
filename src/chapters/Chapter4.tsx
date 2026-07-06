@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles } from '@/components/ui/Sparkles';
 import { NavButton } from '@/components/ui/NavButton';
 import { PageTransition } from '@/components/ui/PageTransition';
 import { useAudio } from '@/providers/AudioProvider';
@@ -154,7 +153,7 @@ export default function Chapter4() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
           >
-            <Sparkles count={20} />
+
             <p className="text-white/70 font-body mb-4 text-lg">
               The bridge is rebuilt. Flowers bloom where cracks once were. 🌸
             </p>

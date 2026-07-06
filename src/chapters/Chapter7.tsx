@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles } from '@/components/ui/Sparkles';
 import { CherryBlossoms } from '@/components/ui/CherryBlossoms';
 import { NavButton } from '@/components/ui/NavButton';
 import { PageTransition } from '@/components/ui/PageTransition';
@@ -162,7 +161,6 @@ export default function Chapter7() {
               animate={{ opacity: 1, y: 0, rotateX: 0 }}
               transition={{ duration: 1 }}
             >
-              <Sparkles count={10} />
 
               {/* Paper */}
               <motion.div

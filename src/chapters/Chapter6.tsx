@@ -1,7 +1,6 @@
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { Sparkles } from '@/components/ui/Sparkles';
 import { NavButton } from '@/components/ui/NavButton';
 import { PageTransition } from '@/components/ui/PageTransition';
 import { BurstingHearts } from '@/components/ui/BurstingHearts';
@@ -209,7 +208,6 @@ export default function Chapter6() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8 }}
             >
-              <Sparkles count={30} />
 
               {/* Revealed Full Image */}
               <motion.div
