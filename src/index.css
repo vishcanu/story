@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        font-family: 'Quicksand', sans-serif;
+        background: #0a1628;
+        color: #fff;
+        overflow-x: hidden;
+        min-height: 100vh;
+    }
+
+    ::selection {
+        background: rgba(251, 113, 133, 0.3);
+        color: #fff;
+    }
+}
+
+@layer components {
+    .glass {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 1rem;
+    }
+
+    .glass-strong {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 1.5rem;
+    }
+
+    .text-glow {
+        text-shadow: 0 0 10px rgba(251, 113, 133, 0.5),
+            0 0 20px rgba(251, 113, 133, 0.3),
+            0 0 40px rgba(251, 113, 133, 0.1);
+    }
+
+    .text-glow-soft {
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.3),
+            0 0 20px rgba(255, 255, 255, 0.1);
+    }
+
+    .magic-border {
+        position: relative;
+        border-radius: 1rem;
+        overflow: hidden;
+    }
+
+    .magic-border::before {
+        content: '';
+        position: absolute;
+        inset: -2px;
+        border-radius: inherit;
+        background: linear-gradient(135deg, #f43f5e, #d946ef, #8b5cf6, #06b6d4, #f43f5e);
+        background-size: 300% 300%;
+        animation: borderGlow 4s ease-in-out infinite;
+        z-index: -1;
+    }
+
+    @keyframes borderGlow {
+
+        0%,
+        100% {
+            background-position: 0% 50%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+    }
+
+    .handwritten {
+        font-family: 'Dancing Script', cursive;
+    }
+
+    .dreamy-text {
+        font-family: 'Playfair Display', serif;
+    }
+
+    .magic-text {
+        font-family: 'Cinzel Decorative', cursive;
+    }
+}
+
+@layer utilities {
+    .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+
+    .perspective-1000 {
+        perspective: 1000px;
+    }
+
+    .preserve-3d {
+        transform-style: preserve-3d;
+    }
+
+    .backface-hidden {
+        backface-visibility: hidden;
+    }
+}
