@@ -33,11 +33,11 @@ const BURST_EMOJIS = ['💖', '💗', '💕', '✨', '🌸', '💫', '⭐', '�
 
 export function BurstingHearts() {
   const [hearts] = useState<Heart[]>(() =>
-    Array.from({ length: 6 }, (_, i) => ({
+    Array.from({ length: 5 }, (_, i) => ({
       id: i,
-      x: 8 + Math.random() * 84,
-      y: 15 + Math.random() * 70,
-      size: 24 + Math.random() * 12,
+      x: 5 + Math.random() * 88,
+      y: 5 + Math.random() * 20,
+      size: 20 + Math.random() * 8,
       delay: Math.random() * 4,
     }))
   );
@@ -151,30 +151,37 @@ export function BurstingHearts() {
       <AnimatePresence>
         {surprise && (
           <motion.div
-            className="fixed z-[100] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 glass-strong p-6 md:p-8 rounded-3xl max-w-xs w-[90vw] text-center"
-            initial={{ opacity: 0, scale: 0.5, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.8, y: -20 }}
-            transition={{ type: 'spring', damping: 15 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center px-4 py-8"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
           >
             <motion.div
-              className="text-3xl mb-3"
-              animate={{ scale: [1, 1.2, 1], rotate: [0, 5, -5, 0] }}
-              transition={{ duration: 1.5, repeat: Infinity }}
+              className="relative bg-[#1a1030]/95 backdrop-blur-xl border border-white/10 p-5 md:p-8 rounded-3xl max-w-xs w-full text-center shadow-[0_0_40px_rgba(251,113,133,0.15)]"
+              initial={{ opacity: 0, scale: 0.5, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.8, y: -20 }}
+              transition={{ type: 'spring', damping: 15 }}
             >
-              💝
+              <motion.div
+                className="text-2xl mb-2"
+                animate={{ scale: [1, 1.2, 1], rotate: [0, 5, -5, 0] }}
+                transition={{ duration: 1.5, repeat: Infinity }}
+              >
+                💝
+              </motion.div>
+              <p className="text-lg font-handwritten text-fairy-200 leading-relaxed mb-2">
+                {surprise.text}
+              </p>
+              <p className="text-xs font-body text-white/50 italic">
+                {surprise.translation}
+              </p>
+              <motion.div
+                className="mt-3 w-12 h-0.5 bg-fairy-400/30 mx-auto rounded-full"
+                animate={{ width: [48, 80, 48], opacity: [0.3, 0.7, 0.3] }}
+                transition={{ duration: 2, repeat: Infinity }}
+              />
             </motion.div>
-            <p className="text-xl font-handwritten text-fairy-200 leading-relaxed mb-2">
-              {surprise.text}
-            </p>
-            <p className="text-sm font-body text-white/50 italic">
-              {surprise.translation}
-            </p>
-            <motion.div
-              className="mt-3 w-12 h-0.5 bg-fairy-400/30 mx-auto rounded-full"
-              animate={{ width: [48, 80, 48], opacity: [0.3, 0.7, 0.3] }}
-              transition={{ duration: 2, repeat: Infinity }}
-            />
           </motion.div>
         )}
       </AnimatePresence>

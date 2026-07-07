@@ -15,6 +15,16 @@ export default function Chapter1() {
   const [phase, setPhase] = useState<'sleeping' | 'waking' | 'text' | 'button'>('sleeping');
   const [moonClicks, setMoonClicks] = useState(0);
   const [showEasterEgg, setShowEasterEgg] = useState(false);
+  const [bunnyTaps, setBunnyTaps] = useState(0);
+  const [showBunnyMessage, setShowBunnyMessage] = useState(false);
+
+  const bunnyMessages = [
+    "Psst... she's the one 🐰",
+    "I'm nervous... is she reading? 🥺",
+    "Tell her she looks beautiful today ✨",
+    "My heart does a little hop for her 💕",
+    "She makes the stars jealous 🌟",
+  ];
 
   const handleShootingStar = useCallback(() => {
     if (phase === 'sleeping') {
@@ -33,6 +43,14 @@ export default function Chapter1() {
     }
   };
 
+  const handleBunnyTap = () => {
+    if (phase === 'sleeping') return;
+    setBunnyTaps((prev) => prev + 1);
+    setShowBunnyMessage(true);
+    playSound('chime');
+    setTimeout(() => setShowBunnyMessage(false), 3000);
+  };
+
   // Start the shooting star sequence after initial render
   useEffect(() => {
     const timer = setTimeout(handleShootingStar, 3000);
@@ -47,6 +65,10 @@ export default function Chapter1() {
     "It isn't just a website.",
     '',
     "It's every thought I couldn't put into words.",
+    '',
+    "Every 'I miss you' I swallowed.",
+    '',
+    "Every 'I'm sorry' that never felt enough.",
     '',
     'If you have five minutes...',
     '',
@@ -65,33 +87,50 @@ export default function Chapter1() {
       <ShootingStar delay={3} />
       <ShootingStar delay={12} className="top-[20%]" />
 
-      {/* Moon - Easter Egg */}
+      {/* Moon (her) */}
       <motion.div
-        className="absolute top-[8%] right-[12%] w-20 h-20 cursor-pointer select-none"
+        className="absolute top-[7%] right-[10%] w-24 h-24 cursor-pointer select-none"
         onClick={handleMoonClick}
-        whileHover={{ scale: 1.1 }}
+        whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
-        animate={{ 
-          boxShadow: ['0 0 30px rgba(253, 224, 71, 0.2)', '0 0 50px rgba(253, 224, 71, 0.4)', '0 0 30px rgba(253, 224, 71, 0.2)'],
-        }}
-        transition={{ duration: 3, repeat: Infinity }}
       >
-        <div className="w-full h-full rounded-full bg-gradient-to-br from-warmth-100 to-warmth-200 shadow-[0_0_40px_rgba(253,224,71,0.3)]" />
-        <div className="absolute top-2 right-3 w-6 h-6 rounded-full bg-gradient-to-br from-[#0a0e1a] to-[#111936]" />
+        {/* Outer glow */}
+        <motion.div
+          className="absolute inset-[-40%] rounded-full"
+          style={{ background: 'radial-gradient(circle, rgba(253,224,71,0.12) 30%, transparent 70%)' }}
+          animate={{ scale: [1, 1.15, 1], opacity: [0.6, 1, 0.6] }}
+          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+        />
+        {/* Moon body */}
+        <div className="relative w-full h-full rounded-full bg-gradient-to-br from-[#fef3c7] via-[#fde68a] to-[#fcd34d] shadow-[0_0_50px_rgba(253,224,71,0.25)]">
+          {/* Craters - subtle texture */}
+          <div className="absolute top-[22%] left-[28%] w-3 h-3 rounded-full bg-[#fbbf24]/20" />
+          <div className="absolute top-[50%] left-[55%] w-2 h-2 rounded-full bg-[#fbbf24]/15" />
+          <div className="absolute top-[65%] left-[30%] w-2.5 h-2.5 rounded-full bg-[#fbbf24]/15" />
+          {/* Soft face - closed happy eyes */}
+          <div className="absolute top-[38%] left-[28%] w-2.5 h-1 rounded-full bg-[#d97706]/40 rotate-[5deg]" 
+               style={{ borderRadius: '0 0 50% 50%' }} />
+          <div className="absolute top-[38%] right-[28%] w-2.5 h-1 rounded-full bg-[#d97706]/40 -rotate-[5deg]"
+               style={{ borderRadius: '0 0 50% 50%' }} />
+          {/* Small smile */}
+          <div className="absolute top-[55%] left-1/2 -translate-x-1/2 w-3 h-1.5 border-b-[1.5px] border-[#d97706]/30 rounded-b-full" />
+          {/* Blush */}
+          <div className="absolute top-[48%] left-[18%] w-3 h-2 rounded-full bg-[#fda4af]/20" />
+          <div className="absolute top-[48%] right-[18%] w-3 h-2 rounded-full bg-[#fda4af]/20" />
+        </div>
       </motion.div>
 
       {/* Easter Egg Message */}
       <AnimatePresence>
         {showEasterEgg && (
           <motion.div
-            className="absolute top-[15%] right-[5%] glass-strong p-6 max-w-xs z-50"
+            className="absolute top-[16%] right-[5%] glass-strong p-5 max-w-[16rem] z-50 rounded-2xl"
             initial={{ opacity: 0, scale: 0.8, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: -20 }}
           >
-            <p className="text-fairy-200 handwritten text-xl text-center">
-              You found a secret! ✨<br />
-              The moon remembers every night I thought of you 🌙
+            <p className="text-fairy-200 text-base text-center leading-relaxed">
+              She doesn't know how beautiful she looks tonight 🌙
             </p>
           </motion.div>
         )}
@@ -114,7 +153,7 @@ export default function Chapter1() {
       <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#0d1117] to-transparent" />
 
       {/* Bunny */}
-      <div className="absolute bottom-16 left-1/2 -translate-x-1/2">
+      <div className="absolute bottom-16 left-1/2 -translate-x-1/2 cursor-pointer" onClick={handleBunnyTap}>
         <AnimatePresence mode="wait">
           {phase === 'sleeping' && (
             <motion.div
@@ -140,6 +179,66 @@ export default function Chapter1() {
             </motion.div>
           )}
         </AnimatePresence>
+
+        {/* Bunny Speech Bubble */}
+        <AnimatePresence>
+          {showBunnyMessage && (
+            <motion.div
+              className="absolute -top-16 left-1/2 -translate-x-1/2 glass-strong px-4 py-2 rounded-xl whitespace-nowrap z-50"
+              initial={{ opacity: 0, y: 10, scale: 0.8 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -10, scale: 0.8 }}
+            >
+              <p className="text-fairy-200 text-sm font-body text-center">
+                {bunnyMessages[bunnyTaps % bunnyMessages.length]}
+              </p>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+
+      {/* Floating Hearts */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        {Array.from({ length: 6 }).map((_, i) => (
+          <motion.div
+            key={`heart-${i}`}
+            className="absolute text-lg opacity-40"
+            style={{ left: `${10 + i * 15}%`, bottom: '-5%' }}
+            animate={{
+              y: [0, -window.innerHeight - 50],
+              x: [0, Math.sin(i) * 30, 0],
+              rotate: [0, 15, -15, 0],
+            }}
+            transition={{
+              duration: 8 + i * 2,
+              repeat: Infinity,
+              delay: i * 3,
+              ease: 'linear',
+            }}
+          >
+            {['💕', '🤍', '✨', '💫', '🦋', '🌸'][i]}
+          </motion.div>
+        ))}
+      </div>
+
+      {/* Heart Constellation */}
+      <div className="absolute top-[12%] left-[15%] pointer-events-none">
+        <svg width="80" height="70" viewBox="0 0 80 70" className="opacity-40">
+          {[
+            [40, 10], [30, 5], [20, 10], [15, 20], [20, 32], [30, 45], [40, 55],
+            [50, 45], [60, 32], [65, 20], [60, 10], [50, 5],
+          ].map(([x, y], i) => (
+            <motion.circle
+              key={i}
+              cx={x}
+              cy={y}
+              r={1.5}
+              fill="#fda4af"
+              animate={{ opacity: [0.3, 1, 0.3], r: [1, 2, 1] }}
+              transition={{ duration: 2 + i * 0.3, repeat: Infinity, delay: i * 0.2 }}
+            />
+          ))}
+        </svg>
       </div>
 
       {/* Main Content */}
