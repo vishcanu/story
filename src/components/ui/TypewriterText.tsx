@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface TypewriterTextProps {
@@ -22,11 +22,19 @@ export function TypewriterText({
   const [currentChar, setCurrentChar] = useState(0);
   const [displayedLines, setDisplayedLines] = useState<string[]>([]);
   const [isComplete, setIsComplete] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   const handleComplete = useCallback(() => {
     setIsComplete(true);
     onComplete?.();
   }, [onComplete]);
+
+  // Auto-scroll to bottom as new content appears
+  useEffect(() => {
+    if (containerRef.current) {
+      containerRef.current.scrollTop = containerRef.current.scrollHeight;
+    }
+  }, [displayedLines, currentChar]);
 
   useEffect(() => {
     if (isComplete) return;
@@ -55,7 +63,7 @@ export function TypewriterText({
   const currentText = currentLine < lines.length ? lines[currentLine]!.slice(0, currentChar) : '';
 
   return (
-    <div className={`space-y-4 ${className}`}>
+    <div ref={containerRef} className={`space-y-4 ${className}`}>
       <AnimatePresence>
         {displayedLines.map((line, idx) => (
           <motion.p
